@@ -6,58 +6,36 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#18212e">
-  <title>Verkehrs-Sandbox</title>
+  <meta name="theme-color" content="#141b26">
+  <title>Ampelmeister</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <canvas id="c"></canvas>
 
-  <header id="top">
-    <button id="statChip" class="chip" aria-label="Verkehrslage anzeigen">
-      <span id="grade">–</span><span id="chipVeh">🚗 0</span><span id="chipFlow">🌊 –</span><span id="chipAcc">💥 0</span>
-    </button>
+  <header id="hud" class="hidden">
+    <div class="hudBox name" id="hudName"></div>
+    <div class="hudBox prog">
+      <div class="bar"><div id="hudProg"></div></div>
+      <span id="hudTxt"></span>
+    </div>
+    <div class="hudBox lives" id="hudLives" title="Unfälle übrig"></div>
+    <div class="hudBox angry" id="hudAngry"></div>
     <div class="grow"></div>
-    <button id="playBtn" class="ib" aria-label="Pause / Weiter">⏸</button>
-    <button id="speedBtn" class="ib" aria-label="Geschwindigkeit">1×</button>
-    <button id="flowBtn" class="ib" aria-label="Fluss-Ansicht">🌈</button>
-    <button id="menuBtn" class="ib" aria-label="Menü">☰</button>
+    <button class="hudBtn" id="btnSpeed" aria-label="Geschwindigkeit">1×</button>
+    <button class="hudBtn" id="btnPause" aria-label="Pause">❚❚</button>
   </header>
 
-  <div id="ctx"></div>
-  <div id="floatBtns"></div>
-  <nav id="dock" aria-label="Werkzeuge"></nav>
-
-  <section id="sheet" class="hidden" aria-live="polite">
-    <div class="sheetHead"><b id="sheetTitle"></b><button id="sheetClose" aria-label="Schließen">✕</button></div>
-    <div id="sheetBody"></div>
-  </section>
-
-  <div id="toast"></div>
-
-  <div id="help" class="hidden">
-    <div class="helpBox">
-      <h2>🛣️ Verkehrs-Sandbox</h2>
-      <p>Baue Straßen durch eine endlose Landschaft und probiere Verkehrsführungen aus: Abbiegespuren, Richtungspfeile, Vorfahrt, Stoppschilder, Ampeln mit Grünpfeil und Kreisverkehre. Häuser neben deinen Straßen werden automatisch angebunden – von dort fahren die Autos los.</p>
-      <ul>
-        <li><b>🛣️ Straße:</b> mit dem Finger (oder der Maus) ziehen, dann mit dem gelben Punkt die Kurve formen und <i>✓ Bauen</i> tippen. Setzt du an einem Straßenende an, geht die Kurve automatisch nahtlos weiter.</li>
-        <li><b>Karte:</b> mit zwei Fingern verschieben und zoomen (Maus: Rechtsklick ziehen, Mausrad).</li>
-        <li><b>🚦 Kreuzung:</b> Rechts vor links, Vorfahrtstraße, Stoppschild, Ampel, Kreisverkehr.</li>
-        <li><b>↱ Spuren:</b> kurz vor einer Kreuzung auf die Straße tippen – Links-/Rechtsabbiegespuren und Pfeile einstellen.</li>
-        <li><b>Autobahn &amp; Bundesstraße</b> sind kreuzungsfrei: Querende Straßen werden automatisch überbrückt, angeschlossen wird über einspurige <i>Auf-/Abfahrten</i> mit Ein- und Ausfädelungsstreifen.</li>
-        <li><b>🌈</b> färbt Straßen nach Verkehrsfluss: grün frei, rot Stau.</li>
-      </ul>
-      <p class="muted small">Tipp: Häuser direkt an der Hauptstraße bremsen den Verkehr. Leite den Verkehr über Wohnstraßen auf wenige, gut geregelte Kreuzungen.</p>
-      <button id="helpClose">Los geht's!</button>
-    </div>
-  </div>
+  <div id="screen" class="hidden"></div>
 
   <script src="js/util.js"></script>
-  <script src="js/terrain.js"></script>
-  <script src="js/network.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/world.js"></script>
   <script src="js/sim.js"></script>
-  <script src="js/render.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/draw.js"></script>
+  <script src="js/game.js"></script>
 </body>
 </html>

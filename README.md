@@ -1,44 +1,32 @@
-# 🛣️ Verkehrs-Sandbox (traffic-sandbox)
+# 🚦 Ampelmeister
 
-Ein Browser-Sandboxspiel für Handy, Tablet und PC: Straßen durch eine endlose, zufällig erzeugte
-Landschaft bauen und mit Elementen des deutschen Straßenverkehrs Verkehrsführungen ausprobieren.
-Die Verkehrssimulation zeigt, ob deine Konstruktion flüssig läuft oder Staus und Unfälle erzeugt.
+Ein Ampel-Puzzlespiel für Browser, Handy und Tablet: Du siehst Kreuzungen von oben und schaltest die
+Ampeln selbst. Lass den Verkehr fließen, ohne dass sich Autos in die Quere kommen.
 
-**Spielen:** https://linoking09.github.io/traffic-sandbox/ (oder `index.html` lokal öffnen – kein Build nötig)
+**Spielen:** https://linoking09.github.io/traffic-sandbox/ (oder `index.html` öffnen – kein Build nötig)
 
 ## Spielprinzip
 
-- In der Landschaft liegen Dörfer und Städte. **Häuser neben einer Straße werden automatisch angebunden**
-  (Grundstückszufahrt). Von dort fahren Autos und LKW zu anderen angebundenen Häusern und Geschäften.
-- Straßen auf Häusern reißen diese ab. Autobahnen und Straßen mit Mittelstreifen haben keine Zufahrten.
-- **Autobahn und Bundesstraße (mit Mittelstreifen) sind kreuzungsfrei:** Querende Straßen werden automatisch
-  überbrückt. Angeschlossen wird nur über einspurige Auf-/Abfahrten – der Einfädelungs- bzw.
-  Ausfädelungsstreifen entsteht automatisch, Auffahrende wechseln per Spurwechsel auf die Fahrbahn.
-- Im Kern geht es ums Ausprobieren: Abbiegespuren, Richtungspfeile, Vorfahrtsregeln, Ampeln,
-  Kreisverkehre, Einbahnstraßen, Brücken und Tunnel.
+- **Ampel antippen** schaltet sie um: Grün → Gelb → Rot bzw. Rot → Rot-Gelb → Grün (wie in Deutschland).
+- Kreuzende Ströme gleichzeitig auf Grün = **Unfall**. Nach 3 Unfällen ist das Level verloren.
+- Linksabbieger ohne eigenen Pfeil warten selbstständig auf den Gegenverkehr; mit **Pfeilampel** fahren sie frei.
+- Fahrzeuge fahren nicht in die Kreuzung, wenn die Ausfahrt zugestaut ist.
+- Bleibt eine Zufahrt zu lange rot, staut es sich bis zum Kartenrand – dann ist das Spiel vorbei.
+- Wer zu lange wartet, hupt und ärgert sich (kostet Sterne). **Rettungswagen** dürfen nur kurz warten.
+- Busse und LKW sind lang und langsam – sie brauchen mehr Räumzeit.
 
-## Werkzeuge
+## Levels
 
-| Werkzeug | Funktion |
-|---|---|
-| 🛣️ Straße | Ziehen (oder tippen, tippen), dann mit dem gelben Punkt die Kurve formen und „✓ Bauen“. Fortsetzungen am Straßenende schließen automatisch tangential an. Straßentyp und Boden/Brücke/Tunnel in der Leiste darüber |
-| 🚦 Kreuzung | Rechts vor links · Vorfahrtstraße (auch abknickend) · Stoppschild · adaptive Ampel mit Grünpfeil · Kreisverkehr |
-| ↱ Spuren | Zufahrt antippen: Fahrstreifen, bis zu 2 Links- und 1 Rechtsabbiegespur, Richtungspfeile je Spur (ohne Pfeil = Abbiegeverbot) |
-| 🔧 Umbauen | Gewählten Straßentyp übernehmen, Einbahnstraße umdrehen |
-| 🧨 Abriss | Straße oder Kreuzung entfernen |
-| 🔍 Info | Verkehrsstärke, Tempo, Wartezeit, Unfälle |
+1. Erste Ampel · 2. Einmündung · 3. Hauptstraße · 4. Abbiegespuren (Pfeilampeln) · 5. Grüne Welle ·
+6. Blaulicht · 7. Innenstadt (4 Kreuzungen) · 8. Feierabendverkehr – plus **Endlos-Modus** mit Rekord.
 
-**Bedienung:** Touch – ein Finger baut, zwei Finger verschieben/zoomen. Maus – Linksziehen baut,
-Rechtsziehen verschiebt, Mausrad zoomt. Tastatur: `1`–`6` Werkzeuge, `Enter` bauen, `B` Ebene, `F` Fluss-Ansicht, Leertaste Pause.
-
-## Simulation
-
-Intelligent-Driver-Model, Spurwechsel mit Rechtsfahrgebot, Einordnen auf Abbiegespuren, Vorfahrt
-nach StVO (rechts vor links, Vorfahrtstraße, Linksabbieger warten auf Gegenverkehr), Lückenannahme mit
-Ungeduld, stauabhängige Routenwahl, Rückstau, emergente Unfälle. Auswertung mit Verkehrsnote A–F,
-Fluss, Stau-Anteil, Durchsatz, Unfällen und Brennpunkten.
+Ziel je Level: eine Anzahl Fahrzeuge sicher durchbringen. Sterne für wenige Unfälle und wenig Ärger.
+Fortschritt wird im Browser gespeichert.
 
 ## Code
 
-`js/util.js` Mathe · `js/terrain.js` Landschaft & Orte · `js/network.js` Straßennetz, Spuren, Abbiegebeziehungen,
-Hausanbindung · `js/sim.js` Verkehr · `js/render.js` Darstellung · `js/ui.js` Bedienung · `js/main.js` Hauptschleife.
+- `js/levels.js` – Level-Definitionen (Knoten, Straßen, Spuren mit Richtungen, Verkehrsmengen)
+- `js/world.js` – Geometrie: Fahrstreifen, Kreuzungsflächen, Abbiegewege, Signalgruppen
+- `js/sim.js` – Fahrzeuge (Intelligent Driver Model), Ampelphasen, Vorrang, Unfälle, Rückstau
+- `js/draw.js` – vorgerenderter Hintergrund (Asphalt, Markierungen, Häuser, Bäume) und Fahrzeuge
+- `js/game.js` – Menüs, Bedienung, Spielablauf
